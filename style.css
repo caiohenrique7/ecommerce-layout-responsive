@@ -1,0 +1,302 @@
+/*font*/
+@import url('https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Bebas+Neue&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Lilita+One&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Oswald:wght@200..700&family=Oxanium:wght@200..800&family=Quicksand:wght@300..700&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
+
+/*reset*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Rubik", sans-serif;
+}
+a {
+    text-decoration: none;
+}
+
+li {
+    list-style: none;
+}
+/*end reset*/
+
+body {
+    display: grid;
+    grid-template-areas: 
+    "header header"
+    "aside main"
+    "footer footer"
+    ;
+    background: #050505;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+/*header*/
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    gap: 20px;
+    grid-area: header;
+    background: linear-gradient(to right, black, rgb(34, 2, 34), black);
+
+}
+
+.logo {
+    font-size: 20px;
+    text-shadow: 1px 1px 10px #000;
+    font-weight: bold;
+}
+
+.logo, .buttons-header svg{
+    color: gray;
+}
+
+.buscar-header {
+    position: relative;
+    flex: 1;
+    max-width: 400px;
+}
+
+.buscar-header input {
+    background: black;
+    border: none;
+    border-radius: 20px;
+    color: gray;
+    padding-left: 40px; /* espaço pra lupa */
+    padding-right: 40px;
+    height: 40px;
+    width: 100%;
+}
+
+.buscar-header button {
+    background: none;
+    border: none;
+    color: gray;
+}
+
+.icon-lupa {
+   position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: gray;
+}
+
+.icon-mic {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: gray;
+}
+
+.buttons-header {
+    display: flex;
+    gap: 20px;
+}
+
+.cart {
+    position: relative;
+}
+
+.cart span {
+    position: absolute;
+    background: green;
+    border-radius: 50px;
+    color: #fff;
+    padding: 3px;
+    font-size: 12px;
+    right: -5px;
+    top: -5px;
+}
+/*end header*/
+
+/*filter, aside*/
+.filter {
+    display: none;
+}
+
+.close-filter {
+    display: none;
+    background: none;
+    border: none;
+    font-weight: bold;
+    font-size: 25px;
+    color: rgb(197, 34, 34);
+}
+
+aside {
+    padding: 10px;
+}
+.aside {
+    grid-area: aside;
+    background: rgb(10, 2, 20);
+    color: #fff;
+    border: 1px solid #ffffff1c;
+    border-radius: 5px;
+    padding: 10px;
+    height: 100%;
+}
+
+aside ul {
+    display: flex;
+    margin-top: 20px;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+aside li {
+    border: 1px solid #ffffff1c;
+    width: 100%;
+    padding: 7px;
+    background: rgb(8, 1, 15);
+}
+
+aside li a {
+    color: #fff;
+    border-radius: 10px;
+}
+
+.filter-selected {
+    background: rgb(75, 6, 88);
+}
+/*end filter, aside*/
+
+/*main, cards*/
+main {
+    grid-area: main;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 10px;
+}
+
+.card {
+    background: linear-gradient(to right, black, rgb(34, 2, 34), black);
+    color: #fff;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #ffffff1c;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.card span {
+    background: red;
+    padding: 5px;
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    border-radius: 10px 0 10px 0;
+    
+}
+
+.text-card {
+    background: rgb(10, 2, 20);
+    padding: 20px;
+    padding-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+
+.card strong {
+    color: rgb(120, 231, 120);
+    font-size: 18px;
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+}
+
+.card button {
+    background: green;
+    border: none;
+    color: #fff;
+    font-size: 17px;
+    padding: 5px;
+    position: absolute;
+    right: 20px;
+    bottom: 10px;
+    border-radius: 5px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.card button:hover {
+    transform: scale(1.1);
+    background: rgb(9, 61, 9);
+}
+.card img {
+    width: 100%;
+    display: block;
+}
+/*end main, cards*/
+
+
+/*footer*/
+footer {
+    grid-area: footer;
+}
+/*end footer*/
+
+
+/*responsive area*/
+@media (max-width: 1100px) {
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 0;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .filter {
+        display: flex;
+    }
+
+    .aside {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        width: 250px;
+        height: 100%;
+        transition: 0.3s; 
+        z-index: 999;
+    }
+
+    .hidden {
+        left: 0;
+    }
+
+    .close-filter {
+        display: block;
+        position: absolute;
+        right: 10px;
+        top: 10px;
+    }
+}
+
+/*end responsive area*/
